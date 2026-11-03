@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 db.sqlite3
 dataset/
+app/static/app/style_backup.css

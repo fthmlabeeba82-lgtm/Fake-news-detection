@@ -1,6 +1,7 @@
 
 /* =========================================
    TRUTHLENS AI — PREMIUM NAVY + TEAL THEME
+   Clean CSS | Desktop, Tablet and Mobile
    ========================================= */
 
 :root {
@@ -33,6 +34,7 @@ html {
 }
 
 body.truthlens-page {
+    min-height: 100vh;
     margin: 0;
     background:
         radial-gradient(ellipse at 80% 12%, rgba(0, 130, 160, 0.12), transparent 36%),
@@ -41,7 +43,10 @@ body.truthlens-page {
     font-family: Inter, "Segoe UI", Arial, sans-serif;
     font-size: 15px;
     line-height: 1.65;
-    min-height: 100vh;
+}
+
+body.truthlens-page img {
+    max-width: 100%;
 }
 
 body.truthlens-page a {
@@ -64,22 +69,32 @@ body.truthlens-page label {
 body.truthlens-page button:focus-visible,
 body.truthlens-page a:focus-visible,
 body.truthlens-page textarea:focus-visible,
+body.truthlens-page input:focus-visible,
 body.truthlens-page label:focus-visible {
     outline: 2px solid var(--teal);
     outline-offset: 3px;
 }
 
-/* NAVBAR */
+body.truthlens-page .hero-content > *,
+body.truthlens-page .analysis-layout > *,
+body.truthlens-page .features > *,
+body.truthlens-page .feature-cards > * {
+    min-width: 0;
+}
+
+/* =========================================
+   NAVBAR AND PROFILE
+   ========================================= */
 
 body.truthlens-page .navbar {
     position: relative;
     z-index: 20;
-    min-height: 78px;
-    padding: 14px clamp(20px, 5vw, 76px);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 28px;
+    gap: 24px;
+    min-height: 78px;
+    padding: 14px clamp(20px, 5vw, 76px);
     background: rgba(3, 14, 28, 0.94);
     border-bottom: 1px solid var(--border);
 }
@@ -95,12 +110,13 @@ body.truthlens-page .logo {
 }
 
 body.truthlens-page .logo-icon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
     width: 46px;
     height: 46px;
     border: 2px solid var(--teal);
     border-radius: 14px;
-    display: grid;
-    place-items: center;
     color: var(--teal);
     font-size: 31px;
     box-shadow: 0 0 24px rgba(25, 223, 206, 0.13);
@@ -136,8 +152,15 @@ body.truthlens-page .main-nav a {
 
 body.truthlens-page .main-nav a:hover,
 body.truthlens-page .main-nav a.active {
-    color: var(--teal);
     background: var(--teal-soft);
+    color: var(--teal);
+}
+
+body.truthlens-page .navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
 }
 
 body.truthlens-page .user-area {
@@ -147,27 +170,35 @@ body.truthlens-page .user-area {
 body.truthlens-page .user-info {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 9px;
     max-width: 245px;
     padding: 8px 12px;
     border: 1px solid var(--border-light);
-    border-radius: 13px;
+    border-radius: 25px;
     background: var(--surface);
     color: var(--text);
     cursor: pointer;
+    white-space: nowrap;
+}
+
+body.truthlens-page .user-info:hover,
+body.truthlens-page .user-info[aria-expanded="true"] {
+    border-color: var(--teal);
 }
 
 body.truthlens-page .user-info > span:nth-child(2) {
     overflow: hidden;
-    white-space: nowrap;
     text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 body.truthlens-page .user-avatar {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
     width: 30px;
     height: 30px;
-    display: grid;
-    place-items: center;
     border-radius: 50%;
     background: var(--teal-soft);
     color: var(--teal);
@@ -178,12 +209,13 @@ body.truthlens-page .arrow {
 }
 
 body.truthlens-page .user-dropdown {
-    display: none;
     position: absolute;
     top: calc(100% + 10px);
     right: 0;
-    z-index: 50;
+    z-index: 1000;
+    display: none;
     width: 240px;
+    max-width: calc(100vw - 32px);
     padding: 10px;
     border: 1px solid var(--border-light);
     border-radius: 14px;
@@ -196,7 +228,8 @@ body.truthlens-page .user-dropdown.show {
 }
 
 body.truthlens-page .dropdown-user {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 4px;
     padding: 12px;
     overflow-wrap: anywhere;
@@ -219,10 +252,33 @@ body.truthlens-page .user-dropdown > a:hover {
     color: var(--red);
 }
 
-/* HERO */
+body.truthlens-page .logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 19px;
+    border: 1px solid var(--teal-dark);
+    border-radius: 25px;
+    color: #e9ffff;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+body.truthlens-page .logout-btn:hover {
+    background: rgba(0, 207, 199, 0.14);
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
 
 body.truthlens-page .hero {
-    padding: 60px clamp(20px, 7vw, 100px) 54px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: calc(100vh - 78px);
+    padding: 44px clamp(20px, 5vw, 76px);
     overflow: hidden;
     border-bottom: 1px solid var(--border);
     background:
@@ -231,15 +287,17 @@ body.truthlens-page .hero {
 }
 
 body.truthlens-page .hero-content {
-    max-width: 1260px;
-    margin: auto;
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    gap: 45px;
+    gap: 36px;
+    width: 100%;
+    max-width: 1260px;
+    margin: 0 auto;
 }
 
 body.truthlens-page .hero-text {
+    width: 100%;
     max-width: 630px;
 }
 
@@ -261,23 +319,25 @@ body.truthlens-page .welcome-badge {
 
 body.truthlens-page .hero h1 {
     margin: 22px 0 18px;
-    font-size: clamp(42px, 5.2vw, 68px);
+    font-size: clamp(36px, 4.4vw, 60px);
     font-weight: 800;
-    letter-spacing: -2.5px;
-    line-height: 1.08;
+    letter-spacing: -1.8px;
+    line-height: 1.1;
+    overflow-wrap: normal;
+    word-break: normal;
 }
 
 body.truthlens-page .hero-text > p {
     max-width: 540px;
     color: var(--muted);
-    font-size: 17px;
-    line-height: 1.85;
+    font-size: 16px;
+    line-height: 1.8;
 }
 
 body.truthlens-page .hero-points {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 10px 18px;
     margin: 26px 0;
     color: #d6e5f5;
     font-size: 13px;
@@ -287,25 +347,33 @@ body.truthlens-page .hero-points span {
     padding: 7px 0;
 }
 
-/* HERO ILLUSTRATION */
+body.truthlens-page .hero-cta {
+    min-width: 185px;
+}
+
+/* HERO VISUAL */
 
 body.truthlens-page .hero-visual {
     position: relative;
-    min-height: 300px;
-    display: grid;
-    place-items: center;
     isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    height: 360px;
+    overflow: hidden;
 }
 
 body.truthlens-page .hero-visual::before {
     content: "";
     position: absolute;
+    z-index: -1;
     width: 270px;
     height: 270px;
     border-radius: 50%;
     background: rgba(0, 202, 209, 0.12);
     filter: blur(42px);
-    z-index: -1;
 }
 
 body.truthlens-page .visual-orbit {
@@ -323,18 +391,19 @@ body.truthlens-page .orbit-two {
 }
 
 body.truthlens-page .visual-shield {
-    width: 170px;
-    height: 195px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     gap: 12px;
+    width: 170px;
+    height: 195px;
     border: 2px solid var(--teal);
     border-radius: 48% 48% 42% 42% / 28% 28% 65% 65%;
     background: linear-gradient(145deg, rgba(25, 223, 206, 0.15), #0b1e34);
-    box-shadow: 0 0 45px rgba(25, 223, 206, 0.15),
-                inset 0 0 25px rgba(25, 223, 206, 0.08);
+    box-shadow:
+        0 0 45px rgba(25, 223, 206, 0.15),
+        inset 0 0 25px rgba(25, 223, 206, 0.08);
 }
 
 body.truthlens-page .visual-check {
@@ -381,15 +450,28 @@ body.truthlens-page .visual-caption {
     letter-spacing: 2px;
 }
 
-/* BUTTONS */
+body.truthlens-page .hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    mix-blend-mode: normal;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
 
 body.truthlens-page .primary-btn,
 body.truthlens-page .secondary-btn {
-    min-height: 46px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
+    min-height: 46px;
     padding: 12px 20px;
     border: 1px solid transparent;
     border-radius: 11px;
@@ -421,11 +503,9 @@ body.truthlens-page .secondary-btn:hover {
     color: var(--teal);
 }
 
-body.truthlens-page .hero-cta {
-    min-width: 185px;
-}
-
-/* ANALYSIS SECTION */
+/* =========================================
+   SECTION HEADINGS
+   ========================================= */
 
 body.truthlens-page .analysis-section,
 body.truthlens-page .features-section {
@@ -463,6 +543,85 @@ body.truthlens-page .secure-label {
     font-size: 12px;
 }
 
+/* =========================================
+   SECOND SCREEN / TOP FEATURE CARDS
+   ========================================= */
+
+body.truthlens-page .screen-two {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+}
+
+body.truthlens-page .screen-two .feature-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: min(1100px, calc(100% - 40px));
+    margin: 24px auto;
+}
+
+body.truthlens-page .feature-cards .feature-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    min-height: 100px;
+    padding: 18px;
+    border: 1px solid #173e5b;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0b2035, #091a2c);
+    box-shadow: none;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+body.truthlens-page .feature-cards .feature-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--teal);
+}
+
+body.truthlens-page .feature-icon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: #103746;
+    color: var(--teal);
+    font-size: 23px;
+}
+
+body.truthlens-page .feature-cards .feature-card h3 {
+    margin: 0 0 7px;
+    color: #f3f7ff;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+body.truthlens-page .feature-cards .feature-card p {
+    margin: 0;
+    color: #a8c5e4;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   NEWS ANALYSIS FORM
+   ========================================= */
+
+body.truthlens-page .screen-two .analysis-section {
+    width: min(1100px, calc(100% - 40px));
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0 auto;
+    padding: 30px 0;
+    overflow: visible;
+}
+
 body.truthlens-page .analysis-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.75fr) minmax(250px, 0.85fr);
@@ -473,7 +632,7 @@ body.truthlens-page .analysis-layout {
 body.truthlens-page .news-card,
 body.truthlens-page .info-card,
 body.truthlens-page .notice-card,
-body.truthlens-page .feature-card {
+body.truthlens-page .features-section .feature-card {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: linear-gradient(145deg, #0c2138, #08192d);
@@ -492,13 +651,12 @@ body.truthlens-page .card-title {
 }
 
 body.truthlens-page .title-icon,
-body.truthlens-page .upload-icon,
-body.truthlens-page .feature-icon {
+body.truthlens-page .upload-icon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
     width: 46px;
     height: 46px;
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
     border-radius: 13px;
     background: var(--teal-soft);
     color: var(--teal);
@@ -594,11 +752,11 @@ body.truthlens-page .upload-heading p {
 }
 
 body.truthlens-page .image-upload-btn {
-    min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
+    min-height: 44px;
     padding: 10px 16px;
     border: 1px solid var(--teal-dark);
     border-radius: 10px;
@@ -622,7 +780,7 @@ body.truthlens-page .file-info {
 
 body.truthlens-page .form-actions {
     display: grid;
-    grid-template-columns: 1.4fr 0.8fr;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
     gap: 12px;
     margin-top: 23px;
 }
@@ -631,7 +789,7 @@ body.truthlens-page .form-actions button {
     width: 100%;
 }
 
-/* IMAGE PREVIEW — EXISTING JS IDs */
+/* IMAGE PREVIEW — KEEP EXISTING JAVASCRIPT IDS */
 
 body.truthlens-page .image-preview-container {
     position: relative;
@@ -650,17 +808,17 @@ body.truthlens-page .image-preview-container.hidden {
 }
 
 body.truthlens-page #imagePreview {
+    flex: 0 0 auto;
     width: 76px;
     height: 76px;
-    flex: 0 0 auto;
     object-fit: cover;
     border-radius: 9px;
     background: var(--surface-light);
 }
 
 body.truthlens-page .image-details {
-    min-width: 0;
     display: grid;
+    min-width: 0;
     gap: 4px;
     overflow-wrap: anywhere;
 }
@@ -676,10 +834,10 @@ body.truthlens-page #imageSize {
 }
 
 body.truthlens-page .remove-image {
+    flex: 0 0 auto;
     width: 34px;
     height: 34px;
     margin-left: auto;
-    flex: 0 0 auto;
     border: 1px solid var(--border);
     border-radius: 9px;
     background: transparent;
@@ -702,7 +860,7 @@ body.truthlens-page .ocr-status {
     font-size: 13px;
 }
 
-/* RESULT */
+/* PREDICTION RESULT */
 
 body.truthlens-page .prediction-result {
     margin-top: 24px;
@@ -728,7 +886,9 @@ body.truthlens-page .result-disclaimer {
     font-size: 12px;
 }
 
-/* SIDEBAR */
+/* =========================================
+   SIDEBAR / INFORMATION CARDS
+   ========================================= */
 
 body.truthlens-page .analysis-sidebar {
     display: grid;
@@ -744,10 +904,10 @@ body.truthlens-page .info-icon {
     position: absolute;
     top: 20px;
     left: 17px;
-    width: 34px;
-    height: 34px;
     display: grid;
     place-items: center;
+    width: 34px;
+    height: 34px;
     border: 1px solid rgba(25, 223, 206, 0.3);
     border-radius: 10px;
     background: var(--teal-soft);
@@ -808,45 +968,58 @@ body.truthlens-page .history-link:hover {
     background: var(--teal-soft);
 }
 
-/* FEATURES */
+/* =========================================
+   BOTTOM FEATURES / TOOLS
+   ========================================= */
 
 body.truthlens-page .features-section {
-    padding-top: 15px;
-    padding-bottom: 70px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 55px 5% 70px;
 }
 
-body.truthlens-page .features {
+body.truthlens-page .features-section .section-heading,
+body.truthlens-page .features-section .features {
+    width: 100%;
+    max-width: 1100px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+body.truthlens-page .features-section .features {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
 }
 
-body.truthlens-page .feature-card {
+body.truthlens-page .features-section .feature-card {
+    min-width: 0;
     padding: 24px;
     transition: transform 0.2s, border-color 0.2s;
 }
 
-body.truthlens-page .feature-card:hover {
+body.truthlens-page .features-section .feature-card:hover {
     transform: translateY(-3px);
     border-color: var(--teal-dark);
 }
 
-body.truthlens-page .feature-icon {
+body.truthlens-page .features-section .feature-icon {
     margin-bottom: 16px;
 }
 
-body.truthlens-page .feature-card h3 {
+body.truthlens-page .features-section .feature-card h3 {
     margin: 0 0 9px;
     font-size: 17px;
 }
 
-body.truthlens-page .feature-card p {
+body.truthlens-page .features-section .feature-card p {
     margin: 0;
     color: var(--muted);
     font-size: 14px;
 }
 
-body.truthlens-page .feature-card > a {
+body.truthlens-page .features-section .feature-card > a {
     display: inline-block;
     margin-top: 15px;
     color: var(--teal);
@@ -854,7 +1027,9 @@ body.truthlens-page .feature-card > a {
     font-weight: 700;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+   ========================================= */
 
 body.truthlens-page .site-footer {
     padding: 30px 24px;
@@ -878,7 +1053,7 @@ body.truthlens-page .footer-links {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 22px;
+    gap: 18px 22px;
     margin: 18px 0;
     color: #b7c9dd;
     font-size: 13px;
@@ -894,7 +1069,9 @@ body.truthlens-page .site-footer .copyright {
     font-size: 12px;
 }
 
-/* TABLET */
+/* =========================================
+   TABLET RESPONSIVE
+   ========================================= */
 
 @media (max-width: 1000px) {
     body.truthlens-page .navbar {
@@ -904,35 +1081,58 @@ body.truthlens-page .site-footer .copyright {
 
     body.truthlens-page .main-nav {
         order: 3;
-        width: 100%;
         justify-content: flex-start;
+        width: 100%;
         overflow-x: auto;
     }
 
+    body.truthlens-page .navbar-actions {
+        margin-left: auto;
+    }
+
     body.truthlens-page .hero-content {
-        grid-template-columns: 1fr 0.8fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
         gap: 20px;
     }
 
+    body.truthlens-page .hero-visual {
+        height: 320px;
+    }
+
     body.truthlens-page .analysis-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     body.truthlens-page .analysis-sidebar {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    body.truthlens-page .screen-two .feature-cards {
+        gap: 12px;
+    }
+
+    body.truthlens-page .screen-two .feature-card {
+        padding: 15px;
+    }
+
+    body.truthlens-page .features-section {
+        padding-right: 4%;
+        padding-left: 4%;
+    }
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
 
-@media (max-width: 650px) {
+@media (max-width: 768px) {
     body.truthlens-page .navbar {
         padding: 13px 17px;
     }
 
     body.truthlens-page .logo {
-        font-size: 21px;
         gap: 9px;
+        font-size: 21px;
     }
 
     body.truthlens-page .logo-icon {
@@ -946,8 +1146,14 @@ body.truthlens-page .site-footer .copyright {
         letter-spacing: 1.3px;
     }
 
+    body.truthlens-page .navbar-actions {
+        justify-content: flex-end;
+        width: 100%;
+        margin-left: 0;
+    }
+
     body.truthlens-page .user-info {
-        max-width: 150px;
+        max-width: 230px;
         padding: 6px 8px;
         font-size: 12px;
     }
@@ -957,26 +1163,48 @@ body.truthlens-page .site-footer .copyright {
         height: 26px;
     }
 
+    body.truthlens-page .logout-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    body.truthlens-page .main-nav {
+        gap: 5px;
+    }
+
+    body.truthlens-page .main-nav a {
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+
     body.truthlens-page .hero {
-        padding: 42px 20px;
+        min-height: 0;
+        padding: 36px 20px;
     }
 
     body.truthlens-page .hero-content {
-        grid-template-columns: 1fr;
-        gap: 25px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    body.truthlens-page .hero-text {
+        max-width: 100%;
     }
 
     body.truthlens-page .hero h1 {
-        font-size: clamp(39px, 10vw, 53px);
-        letter-spacing: -1.5px;
+        margin-top: 18px;
+        font-size: clamp(34px, 8vw, 48px);
+        letter-spacing: -1.2px;
     }
 
     body.truthlens-page .hero-text > p {
         font-size: 15px;
+        line-height: 1.75;
     }
 
     body.truthlens-page .hero-visual {
-        min-height: 245px;
+        height: 260px;
+        min-height: 0;
     }
 
     body.truthlens-page .visual-shield {
@@ -990,54 +1218,210 @@ body.truthlens-page .site-footer .copyright {
 
     body.truthlens-page .visual-caption {
         font-size: 8px;
+        letter-spacing: 1.5px;
     }
 
-    body.truthlens-page .analysis-section,
-    body.truthlens-page .features-section {
+    body.truthlens-page .chip-real {
+        left: 2%;
+    }
+
+    body.truthlens-page .chip-fake {
+        right: 2%;
+    }
+
+    body.truthlens-page .analysis-section {
         width: calc(100% - 32px);
-        padding: 42px 0;
+        padding: 36px 0;
+    }
+
+    body.truthlens-page .features-section {
+        width: 100%;
+        padding: 40px 16px;
+    }
+
+    body.truthlens-page .screen-two .feature-cards {
+        grid-template-columns: minmax(0, 1fr);
+        width: calc(100% - 32px);
+        gap: 12px;
+        margin: 20px auto;
+    }
+
+    body.truthlens-page .screen-two .analysis-section {
+        width: calc(100% - 32px);
+        padding: 24px 0 36px;
     }
 
     body.truthlens-page .section-heading {
         align-items: flex-start;
         flex-direction: column;
         gap: 12px;
+        margin-bottom: 22px;
     }
 
     body.truthlens-page .section-heading h2 {
         font-size: 27px;
     }
 
+    body.truthlens-page .secure-label {
+        white-space: normal;
+    }
+
+    body.truthlens-page .feature-cards .feature-card {
+        min-height: 90px;
+        padding: 16px;
+        gap: 13px;
+    }
+
+    body.truthlens-page .feature-cards .feature-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+    }
+
+    body.truthlens-page .features-section .features {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    body.truthlens-page .features-section .feature-card {
+        min-height: 0;
+        padding: 20px;
+    }
+
     body.truthlens-page .news-card {
         padding: 18px;
     }
 
+    body.truthlens-page .card-title {
+        gap: 11px;
+        margin-bottom: 20px;
+    }
+
+    body.truthlens-page .card-title h3 {
+        font-size: 17px;
+    }
+
+    body.truthlens-page .title-icon,
+    body.truthlens-page .upload-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 21px;
+    }
+
     body.truthlens-page #newsText {
         min-height: 170px;
+        padding: 13px;
+        font-size: 14px;
     }
 
     body.truthlens-page .form-actions {
-        grid-template-columns: 1fr;
-    }
-
-    body.truthlens-page .analysis-sidebar,
-    body.truthlens-page .features {
-        grid-template-columns: 1fr;
-    }
-
-    body.truthlens-page .hero-points {
-        gap: 9px 16px;
-        font-size: 12px;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     body.truthlens-page .upload-panel {
         padding: 15px;
     }
 
+    body.truthlens-page .image-preview-container {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    body.truthlens-page #imagePreview {
+        width: 60px;
+        height: 60px;
+    }
+
+    body.truthlens-page .remove-image {
+        width: 30px;
+        height: 30px;
+    }
+
+    body.truthlens-page .analysis-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.truthlens-page .info-card {
+        padding: 18px 16px 18px 60px;
+    }
+
+    body.truthlens-page .info-icon {
+        top: 18px;
+        left: 15px;
+    }
+
     body.truthlens-page .footer-links {
-        gap: 15px;
+        gap: 12px 18px;
+    }
+
+    body.truthlens-page .site-footer {
+        padding: 26px 16px;
     }
 }
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 400px) {
+    body.truthlens-page .navbar {
+        padding: 12px;
+    }
+
+    body.truthlens-page .logo {
+        gap: 8px;
+        font-size: 18px;
+    }
+
+    body.truthlens-page .logo-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 22px;
+    }
+
+    body.truthlens-page .logo-caption {
+        letter-spacing: 0.8px;
+    }
+
+    body.truthlens-page .hero {
+        padding: 30px 16px;
+    }
+
+    body.truthlens-page .hero h1 {
+        font-size: 34px;
+        letter-spacing: -0.8px;
+    }
+
+    body.truthlens-page .hero-visual {
+        height: 225px;
+    }
+
+    body.truthlens-page .visual-chip {
+        padding: 6px 9px;
+        font-size: 10px;
+    }
+
+    body.truthlens-page .analysis-section,
+    body.truthlens-page .screen-two .analysis-section {
+        width: calc(100% - 24px);
+    }
+
+    body.truthlens-page .news-card {
+        padding: 14px;
+    }
+
+    body.truthlens-page .upload-heading {
+        align-items: flex-start;
+    }
+
+    body.truthlens-page .prediction-result {
+        padding: 16px;
+    }
+
+    body.truthlens-page .user-info {
+        max-width: 190px;
+    }
+}
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
     body.truthlens-page *,
@@ -1046,5 +1430,6 @@ body.truthlens-page .site-footer .copyright {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }

@@ -16,11 +16,13 @@
 
 <body class="truthlens-page">
 
+
 <!-- NAVIGATION -->
 <header class="navbar">
     <a href="{% url 'home' %}" class="logo">
         <span class="logo-icon">◈</span>
-        <span>TruthLens <span class="brand-accent">AI</span>
+        <span>
+            TruthLens <span class="brand-accent">AI</span>
             <small class="logo-caption">AI-POWERED NEWS VERIFICATION</small>
         </span>
     </a>
@@ -28,27 +30,41 @@
     <nav class="main-nav">
         <a href="{% url 'home' %}" class="active">⌂ Home</a>
         <a href="{% url 'history' %}">◷ History</a>
-        <a href="{% url 'about' %}">ⓘ About</a>
+        <a href="{% url 'about' %}">▣ About</a>
     </nav>
 
-    <div class="user-area">
-        <button type="button" class="user-info" id="userMenuButton">
-            <span class="user-avatar">♙</span>
-            <span>Welcome, {{ request.user.first_name|default:request.user.username }}</span>
-            <span class="arrow">⌄</span>
-        </button>
+    <div class="navbar-actions">
+        <!-- PROFILE DROPDOWN -->
+        <div class="user-area">
+            <button type="button"
+                    class="user-info"
+                    id="userMenuButton"
+                    aria-expanded="false">
+                <span class="user-avatar">♙</span>
+                <span>
+                    Welcome, {{ request.user.first_name|default:request.user.username }}
+                </span>
+                <span class="arrow">⌄</span>
+            </button>
 
-        <div class="user-dropdown" id="userDropdown">
-            <div class="dropdown-user">
-                <strong>{{ request.user.first_name|default:request.user.username }}</strong>
-                <small>{{ request.user.email }}</small>
+            <div class="user-dropdown" id="userDropdown">
+                <div class="dropdown-user">
+                    <strong>
+                        {{ request.user.first_name|default:request.user.username }}
+                    </strong>
+                    <small>{{ request.user.email }}</small>
+                </div>
             </div>
-            <a href="{% url 'logout' %}">⇥ Logout</a>
         </div>
+
+        <!-- SEPARATE LOGOUT BUTTON -->
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Logout
+        </a>
     </div>
 </header>
-
-<main>
+                    
+    <main>
     <!-- HERO -->
     <section class="hero">
         <div class="hero-content">
@@ -72,24 +88,49 @@
                     <span>♢ Instant Results</span>
                 </div>
 
-                <a href="#news-analysis" class="primary-btn hero-cta">
+                <a href="#screen-two" class="primary-btn hero-cta">
                     Start Analysis <span>→</span>
                 </a>
             </div>
 
-            <div class="hero-visual" aria-hidden="true">
-                <div class="visual-orbit orbit-one"></div>
-                <div class="visual-orbit orbit-two"></div>
-                <div class="visual-shield">
-                    <span class="visual-check">✓</span>
-                    <span class="visual-label">NEWS AI</span>
-                </div>
-                <div class="visual-chip chip-real">REAL?</div>
-                <div class="visual-chip chip-fake">FAKE?</div>
-                <div class="visual-caption">ANALYZE · VERIFY · UNDERSTAND</div>
-            </div>
+           <div class="hero-visual">
+    <img
+        src="{% static 'app/images/truthlens-hero.png' %}"
+        alt="AI shield verifying real and fake news"
+        class="hero-image"
+    >
+</div>
         </div>
     </section>
+
+    <div class="screen-two" id="screen-two">
+    
+     <!-- FEATURE CARDS -->
+<section class="feature-cards">
+    <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <div>
+            <h3>Fake News Detection</h3>
+            <p>Detect fake news using machine learning.</p>
+        </div>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">▧</div>
+        <div>
+            <h3>Image to Text (OCR)</h3>
+            <p>Extract text from images and analyze the content.</p>
+        </div>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">▥</div>
+        <div>
+            <h3>Track Your History</h3>
+            <p>View and manage your prediction history.</p>
+        </div>
+    </div>
+</section>
 
     <!-- NEWS ANALYSIS -->
     <section class="analysis-section" id="news-analysis">
@@ -265,13 +306,16 @@
         </div>
     </section>
 
+  </div>
+
+
     <!-- FEATURES -->
     <section class="features-section">
         <div class="section-heading">
             <div>
                 <span class="eyebrow">BUILT FOR NEWS ANALYSIS</span>
                 <h2>Tools to Help You Verify</h2>
-                <p>Useful features in one simple workspace.</p>
+                <p>Explore the tools available in TruthLens AI.</p>
             </div>
         </div>
 
@@ -279,7 +323,7 @@
             <article class="feature-card">
                 <span class="feature-icon">✳</span>
                 <h3>Machine Learning</h3>
-                <p>Analyze news text with the project's trained ML model.</p>
+                <p>Analyze news text using the project's trained ML model.</p>
             </article>
 
             <article class="feature-card">
@@ -291,114 +335,9 @@
             <article class="feature-card">
                 <span class="feature-icon">◷</span>
                 <h3>Prediction History</h3>
-                <p>Review and manage your previous analyses.</p>
+                <p>Review your previous analyses.</p>
                 <a href="{% url 'history' %}">Open History →</a>
             </article>
         </div>
     </section>
 </main>
-
-<!-- FOOTER -->
-<footer class="site-footer">
-    <a href="{% url 'home' %}" class="footer-brand">
-        TruthLens <span class="brand-accent">AI</span>
-    </a>
-
-    <p>AI-powered news analysis to encourage informed decisions.</p>
-
-    <div class="footer-links">
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'about' %}">About</a>
-        <a href="{% url 'history' %}">History</a>
-    </div>
-
-    <p class="copyright">
-        © 2026 TruthLens AI. For informational purposes only.
-    </p>
-</footer>
-
-<!-- USER MENU -->
-<script>
-    const userMenuButton = document.getElementById("userMenuButton");
-    const userDropdown = document.getElementById("userDropdown");
-
-    if (userMenuButton && userDropdown) {
-        userMenuButton.addEventListener("click", function (event) {
-            event.stopPropagation();
-            userDropdown.classList.toggle("show");
-        });
-
-        document.addEventListener("click", function (event) {
-            if (!userMenuButton.contains(event.target) &&
-                !userDropdown.contains(event.target)) {
-                userDropdown.classList.remove("show");
-            }
-        });
-    }
-
-    // Character count
-    const newsText = document.getElementById("newsText");
-    const textCount = document.getElementById("textCount");
-
-    if (newsText && textCount) {
-        function updateTextCount() {
-            textCount.textContent = newsText.value.length;
-        }
-
-        newsText.addEventListener("input", updateTextCount);
-        updateTextCount();
-    }
-
-    // Clear text and selected image
-    const clearNews = document.getElementById("clearNews");
-    const imageUpload = document.getElementById("imageUpload");
-    const removeImage = document.getElementById("removeImage");
-    const imagePreviewContainer =
-        document.getElementById("imagePreviewContainer");
-    const imagePreview = document.getElementById("imagePreview");
-    const imageName = document.getElementById("imageName");
-    const imageSize = document.getElementById("imageSize");
-    const extractTextBtn = document.getElementById("extractTextBtn");
-    const ocrStatus = document.getElementById("ocrStatus");
-
-    function clearSelectedImage() {
-        if (imageUpload) imageUpload.value = "";
-
-        if (imagePreview) imagePreview.removeAttribute("src");
-
-        if (imagePreviewContainer) {
-            imagePreviewContainer.classList.add("hidden");
-        }
-
-        if (extractTextBtn) extractTextBtn.style.display = "none";
-
-        if (imageName) imageName.textContent = "";
-        if (imageSize) imageSize.textContent = "";
-    }
-
-    if (clearNews) {
-        clearNews.addEventListener("click", function () {
-            if (newsText) newsText.value = "";
-            if (textCount) textCount.textContent = "0";
-
-            clearSelectedImage();
-
-            if (ocrStatus) {
-                ocrStatus.textContent = "";
-                ocrStatus.style.display = "none";
-            }
-        });
-    }
-
-    // Do not remove the existing image handler in script.js.
-    // This button provides an additional way to remove the selected image.
-    if (removeImage) {
-        removeImage.addEventListener("click", clearSelectedImage);
-    }
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<script src="{% static 'app/script.js' %}"></script>
-
-</body>
-</html>
