@@ -211,3 +211,22 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+
+document.querySelectorAll(".toggle-password").forEach(function (button) {
+    button.addEventListener("click", function () {
+        const wrapper = button.closest(".password-wrapper");
+        const passwordInput = wrapper
+            ? wrapper.querySelector("input")
+            : null;
+
+        if (!passwordInput) return;
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+        } else {
+            passwordInput.type = "password";
+        }
+    });
+});
+
