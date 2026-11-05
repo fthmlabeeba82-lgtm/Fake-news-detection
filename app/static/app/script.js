@@ -129,11 +129,11 @@ document.addEventListener("DOMContentLoaded", function () {
             return true;
 
         } catch (error) {
-            console.error("OCR error:", error);
-            ocrStatus.textContent =
-                "Text extraction failed. Please try another image.";
-            return false;
-        }
+    console.error("OCR error:", error);
+    ocrStatus.textContent = "OCR Error: " + error.message;
+    alert("OCR Error: " + error.message);
+    return false;
+}
     }
 
     // EXTRACT TEXT BUTTON — only one click handler

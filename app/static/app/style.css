@@ -1433,3 +1433,32 @@ body.truthlens-page .site-footer .copyright {
         animation-iteration-count: 1 !important;
     }
 }
+
+
+/* Clickable Feature Cards */
+.feature-card-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.feature-card-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.feature-card-link:focus-visible {
+    outline: 3px solid #14b8a6;
+    outline-offset: 4px;
+}
+
+.feature-action {
+    display: inline-block;
+    margin-top: 12px;
+    color: #14b8a6;
+    font-weight: 600;
+}
