@@ -1,11 +1,11 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prediction Result | Fake News Detection</title>
+
+    <title>Prediction Result | FakeCheck</title>
 
     <style>
         * {
@@ -15,159 +15,236 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            color: #202b3c;
+            background: linear-gradient(135deg, #f4f8ff, #edf7ff, #eafafa);
+            color: #142b4d;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            padding: 30px 18px;
         }
 
+        /* Main Result Card */
         .result-card {
             width: 100%;
-            max-width: 720px;
-            background: white;
-            border-radius: 18px;
-            padding: 36px;
-            box-shadow: 0 10px 35px rgba(30, 50, 80, 0.10);
+            max-width: 760px;
+            background: #ffffff;
+            border: 1px solid #dce7f5;
+            border-radius: 17px;
+            padding: 38px;
+            box-shadow: 0 10px 35px rgba(20, 43, 77, 0.07);
         }
 
+        /* Brand */
         .brand {
             text-align: center;
-            color: #3559d8;
-            font-size: 14px;
-            font-weight: bold;
-            letter-spacing: 1px;
+            color: #00a5b5;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
         }
 
         h1 {
             text-align: center;
-            margin: 14px 0 8px;
+            color: #142b4d;
+            margin: 13px 0 10px;
             font-size: 30px;
+            letter-spacing: -0.5px;
         }
 
         .subtitle {
             text-align: center;
-            color: #718096;
-            margin-bottom: 28px;
+            color: #718198;
+            margin: 0 0 30px;
+            font-size: 14px;
+            line-height: 1.7;
         }
 
+        /* Prediction Section */
         .prediction {
             text-align: center;
-            padding: 25px 16px;
-            border-radius: 14px;
-            background: #f0f4ff;
-            margin-bottom: 25px;
+            padding: 28px 18px;
+            border-radius: 13px;
+            background: #f2f8ff;
+            border: 1px solid #e0ebf8;
+            margin-bottom: 30px;
         }
 
         .prediction-label {
-            color: #65718a;
-            font-size: 14px;
-            margin-bottom: 10px;
+            color: #718198;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
         }
 
         .prediction-value {
-            font-size: 34px;
-            font-weight: bold;
+            font-size: 35px;
+            font-weight: 700;
             overflow-wrap: anywhere;
         }
 
         .real {
-            color: #168052;
+            color: #16804a;
         }
 
         .fake {
-            color: #d43e4f;
+            color: #c53030;
         }
 
         .confidence {
-            margin-top: 12px;
-            font-size: 16px;
-            color: #48566b;
+            display: inline-block;
+            margin-top: 16px;
+            padding: 9px 15px;
+            background: #e2f7f8;
+            color: #008b98;
+            border: 1px solid #c9eeee;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
         }
 
+        /* Submitted News */
         .section-title {
             font-size: 16px;
-            margin-bottom: 10px;
+            color: #142b4d;
+            margin: 0 0 12px;
         }
 
         .news-text {
-            background: #f7f9fc;
-            border: 1px solid #e4e9f1;
+            background: #f8fbff;
+            border: 1px solid #e1eaf5;
             border-radius: 10px;
-            padding: 16px;
-            line-height: 1.7;
+            padding: 18px;
+            color: #364a63;
+            font-size: 14px;
+            line-height: 1.8;
             white-space: pre-wrap;
             overflow-wrap: anywhere;
-            max-height: 260px;
+            max-height: 280px;
             overflow-y: auto;
         }
 
+        /* Disclaimer */
         .note {
-            color: #7b8495;
-            font-size: 13px;
-            line-height: 1.6;
-            margin-top: 18px;
+            color: #718198;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: 20px;
+            padding: 14px 16px;
+            background: #f5f8fc;
+            border-left: 3px solid #00a5b5;
+            border-radius: 5px;
         }
 
+        /* Action Buttons */
         .actions {
             display: flex;
-            gap: 12px;
-            margin-top: 26px;
+            gap: 13px;
+            margin-top: 28px;
             flex-wrap: wrap;
         }
 
         .btn {
             flex: 1;
             min-width: 160px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
             text-align: center;
             padding: 13px 18px;
-            border-radius: 9px;
+            border-radius: 8px;
             text-decoration: none;
-            font-weight: bold;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s, color 0.2s;
         }
 
         .home-btn {
-            background: #3559d8;
-            color: white;
+            background: #00a5b5;
+            color: #ffffff;
+            border: 1px solid #00a5b5;
+        }
+
+        .home-btn:hover {
+            background: #008e9c;
+            border-color: #008e9c;
         }
 
         .history-btn {
-            background: white;
-            color: #3559d8;
-            border: 1px solid #3559d8;
+            background: #ffffff;
+            color: #008b98;
+            border: 1px solid #9bd9df;
         }
 
+        .history-btn:hover {
+            background: #eafafa;
+            border-color: #00a5b5;
+        }
+
+        /* Mobile Responsive */
         @media (max-width: 500px) {
+            body {
+                padding: 18px 12px;
+            }
+
             .result-card {
-                padding: 24px 18px;
+                padding: 26px 19px;
+                border-radius: 13px;
             }
 
             h1 {
                 font-size: 25px;
             }
 
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .prediction {
+                padding: 24px 13px;
+            }
+
             .prediction-value {
                 font-size: 29px;
+            }
+
+            .news-text {
+                padding: 14px;
+                font-size: 13px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                flex: auto;
             }
         }
     </style>
 </head>
 
 <body>
+
     <main class="result-card">
-        <div class="brand">AI Powered Analysis</div>
+
+        <div class="brand">FakeCheck · AI Powered Analysis</div>
 
         <h1>News Prediction Result</h1>
 
         <p class="subtitle">
-            Your news article has been analyzed by our model.
+            Your submitted news article has been analyzed by our model.
         </p>
 
         <section class="prediction">
-            <div class="prediction-label">Predicted Category</div>
+
+            <div class="prediction-label">
+                Predicted Category
+            </div>
 
             <div class="prediction-value
                 {% if prediction == 'REAL' %}real{% elif prediction == 'FAKE' %}fake{% endif %}">
@@ -177,6 +254,7 @@
             <div class="confidence">
                 Confidence: {{ confidence|floatformat:2 }}%
             </div>
+
         </section>
 
         <h2 class="section-title">Submitted News</h2>
@@ -184,20 +262,24 @@
         <div class="news-text">{{ news_text }}</div>
 
         <p class="note">
-            Note: This result is an AI model prediction, not a guarantee
-            that the news is true or false. Please verify important claims
-            using reliable sources.
+            <strong>Important:</strong> This result is an AI model prediction,
+            not a guarantee that the news is true or false. Please verify
+            important claims using reliable sources.
         </p>
 
         <div class="actions">
+
             <a href="{% url 'home' %}" class="btn home-btn">
                 ← Back to Home
             </a>
 
             <a href="{% url 'history' %}" class="btn history-btn">
-                View History
+                View History →
             </a>
+
         </div>
+
     </main>
+
 </body>
 </html>
