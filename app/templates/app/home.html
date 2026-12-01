@@ -57,6 +57,83 @@
             </div>
         </div>
 
+
+<!-- ACCOUNT SETTINGS MODAL -->
+<div class="account-modal" id="accountModal">
+    <div class="account-modal-content">
+
+        <button type="button"
+                class="account-close"
+                id="closeAccountModal">
+            &times;
+        </button>
+
+        <div class="account-modal-header">
+            <div class="account-avatar">♙</div>
+            <h2>Account Settings</h2>
+            <p>Manage your account securely</p>
+        </div>
+
+        <div class="account-details">
+            <h3>Account Details</h3>
+
+            <p>
+                <strong>Name:</strong>
+                {{ request.user.first_name|default:request.user.username }}
+            </p>
+
+            <p>
+                <strong>Username:</strong>
+                {{ request.user.username }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ request.user.email|default:"Not provided" }}
+            </p>
+        </div>
+
+        <div class="change-password-section">
+            <h3>Change Password</h3>
+
+            <form method="POST" action="{% url 'change_password' %}">
+                {% csrf_token %}
+
+                <label for="current_password">Current Password</label>
+                <input type="password"
+                       id="current_password"
+                       name="current_password"
+                       placeholder="Enter current password"
+                       required>
+
+                <label for="new_password">New Password</label>
+                <input type="password"
+                       id="new_password"
+                       name="new_password"
+                       placeholder="Enter new password"
+                       required>
+
+                <label for="confirm_password">Confirm New Password</label>
+                <input type="password"
+                       id="confirm_password"
+                       name="confirm_password"
+                       placeholder="Confirm new password"
+                       required>
+
+                <button type="submit" class="account-save-btn">
+                    Update Password
+                </button>
+            </form>
+        </div>
+
+        <a href="{% url 'logout' %}" class="account-logout-btn">
+            Logout
+        </a>
+
+    </div>
+</div>
+
+
         <!-- SEPARATE LOGOUT BUTTON -->
         <a href="{% url 'logout' %}" class="logout-btn">
             Logout

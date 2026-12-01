@@ -2516,3 +2516,49 @@ body.about-page {
     }
 }
 
+
+
+/* Account popup near username */
+
+.account-modal {
+    display: none !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+.account-modal.show {
+    display: block !important;
+}
+
+.account-modal-content {
+    position: fixed !important;
+    top: 150px;
+    right: 30px;
+    width: 420px;
+    max-width: calc(100vw - 30px);
+    max-height: calc(100vh - 170px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 28px;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #29465e;
+    border: 1px solid #dcebf5;
+    box-shadow: 0 16px 45px rgba(15, 50, 80, 0.22);
+    animation: accountSettingsEnter 0.2s ease;
+}
+
+@media (max-width: 600px) {
+    .account-modal-content {
+        top: 100px;
+        right: 15px;
+        width: calc(100vw - 30px);
+        padding: 22px 18px;
+    }
+}

@@ -16,6 +16,7 @@ from django.shortcuts import get_object_or_404
 from PIL import Image
 import numpy as np
 from django.http import JsonResponse
+from django.contrib.auth import update_session_auth_hash
 
 MODEL_DIR = os.path.join(settings.BASE_DIR, "models")
 
@@ -93,6 +94,40 @@ def user_login(request):
 def user_logout(request):
     logout(request)
     return redirect("login")   
+
+
+@login_required(login_url="login")
+def change_password(request):
+    if request.method == "POST":
+        current_password = request.POST.get("current_password", "")
+        new_password = request.POST.get("new_password", "")
+        confirm_password = request.POST.get("confirm_password", "")
+
+        if not request.user.check_password(current_password):
+            messages.error(request, "Current password is incorrect.")
+
+        elif new_password != confirm_password:
+            messages.error(request, "New passwords do not match.")
+
+        elif len(new_password) < 8:
+            messages.error(
+                request,
+                "Password must contain at least 8 characters."
+            )
+
+        else:
+            request.user.set_password(new_password)
+            request.user.save()
+            update_session_auth_hash(request, request.user)
+
+            messages.success(
+                request,
+                "Your password has been changed successfully."
+            )
+
+        return redirect("home")
+
+    return redirect("home")
 
 
 @never_cache

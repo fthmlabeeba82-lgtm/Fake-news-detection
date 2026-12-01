@@ -230,3 +230,60 @@ document.querySelectorAll(".toggle-password").forEach(function (button) {
     });
 });
 
+
+/* ===== ACCOUNT SETTINGS POPUP ===== */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const userMenuButton = document.getElementById("userMenuButton");
+    const accountModal = document.getElementById("accountModal");
+    const closeAccountModal = document.getElementById("closeAccountModal");
+
+    if (!userMenuButton || !accountModal || !closeAccountModal) {
+        return;
+    }
+
+    userMenuButton.addEventListener("click", function () {
+    const buttonPosition = userMenuButton.getBoundingClientRect();
+
+    accountModal.classList.add("show");
+
+    const popup = accountModal.querySelector(".account-modal-content");
+
+    popup.style.top = (buttonPosition.bottom + 10) + "px";
+    popup.style.right = "auto";
+
+    let leftPosition = buttonPosition.right - popup.offsetWidth;
+
+    leftPosition = Math.max(
+        15,
+        Math.min(leftPosition, window.innerWidth - popup.offsetWidth - 15)
+    );
+
+    popup.style.left = leftPosition + "px";
+
+    userMenuButton.setAttribute("aria-expanded", "true");
+});
+
+    // Close button click cheyyumbol popup close aakum
+    closeAccountModal.addEventListener("click", function () {
+        accountModal.classList.remove("show");
+        userMenuButton.setAttribute("aria-expanded", "false");
+    });
+
+    // Popup-inte purath click cheythal close aakum
+    accountModal.addEventListener("click", function (event) {
+        if (event.target === accountModal) {
+            accountModal.classList.remove("show");
+            userMenuButton.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    // Escape key press cheythal popup close aakum
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            accountModal.classList.remove("show");
+            userMenuButton.setAttribute("aria-expanded", "false");
+        }
+    });
+});
+
