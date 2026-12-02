@@ -323,3 +323,44 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+
+/* Logout Confirmation */
+document.addEventListener("DOMContentLoaded", function () {
+    const logoutButton = document.querySelector(".logout-btn");
+
+    if (logoutButton) {
+        logoutButton.addEventListener("click", function (event) {
+            const confirmLogout = window.confirm(
+                "Are you sure you want to log out?"
+            );
+
+            if (!confirmLogout) {
+                event.preventDefault();
+            }
+        });
+    }
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const newPassword = document.getElementById("new_password");
+    const confirmPassword = document.getElementById("confirm_password");
+    const errorMessage = document.getElementById("password-match-error");
+
+    if (!newPassword || !confirmPassword || !errorMessage) return;
+
+    function checkPasswordMatch() {
+        if (
+            confirmPassword.value !== "" &&
+            newPassword.value !== confirmPassword.value
+        ) {
+            errorMessage.style.display = "block";
+        } else {
+            errorMessage.style.display = "none";
+        }
+    }
+
+    newPassword.addEventListener("input", checkPasswordMatch);
+    confirmPassword.addEventListener("input", checkPasswordMatch);
+});

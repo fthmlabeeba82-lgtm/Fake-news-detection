@@ -2722,3 +2722,59 @@ body.about-page {
     border-color: #d64545;
     box-shadow: 0 5px 14px rgba(214, 69, 69, 0.18);
 }
+
+
+
+/* Standard Account Close Button */
+.account-modal-content .account-close {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #dc3545;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.account-modal-content .account-close:hover {
+    background: #c82333;
+}
+
+/* Keep Avatar Icon Normal */
+.account-modal-content .account-avatar {
+    background: transparent;
+    color: #34495e;
+    border-radius: 0;
+}
+
+
+.account-message {
+    padding: 10px 12px;
+    margin: 12px 0;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.account-message.error {
+    color: #b42318;
+    background: #fef0f0;
+    border: 1px solid #f5c2c0;
+}
+
+.account-message.success {
+    color: #157347;
+    background: #eaf7ef;
+    border: 1px solid #b7e4c7;
+}
+
+
