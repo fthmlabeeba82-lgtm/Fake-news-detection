@@ -2562,3 +2562,163 @@ body.about-page {
         padding: 22px 18px;
     }
 }
+
+
+/* ===== ACCOUNT SETTINGS FORM IMPROVEMENTS ===== */
+
+.account-modal-content {
+    width: 420px;
+    max-width: calc(100vw - 30px);
+    padding: 28px;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #29465e;
+}
+
+.account-details {
+    padding: 18px;
+    margin-bottom: 24px;
+    background: #f5faff;
+    border: 1px solid #e1edf6;
+    border-radius: 14px;
+}
+
+.account-details p {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.change-password-section h3 {
+    margin-bottom: 18px;
+}
+
+.change-password-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.change-password-section label {
+    display: block;
+    margin: 12px 0 7px;
+    color: #34516a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.password-field {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d7e4ef;
+    border-radius: 10px;
+    background: #fbfdff;
+    overflow: hidden;
+}
+
+.password-field:focus-within {
+    border-color: #159ba5;
+    box-shadow: 0 0 0 3px rgba(21, 155, 165, 0.10);
+}
+
+.password-field input {
+    flex: 1;
+    min-width: 0;
+    width: 0;
+    padding: 12px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #234760;
+    font-size: 13px;
+}
+
+.password-toggle {
+    flex-shrink: 0;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: #078c9a;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: #056b75;
+}
+
+.account-save-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #078c9a, #18aaa0);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-save-btn:hover {
+    filter: brightness(0.95);
+}
+
+/* Logout: simple, not highlighted */
+
+.account-logout-btn {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 0;
+    border: none;
+    background: transparent;
+    color: #718398;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.account-logout-btn:hover {
+    background: transparent;
+    color: #c44747;
+    text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+    .account-modal-content {
+        padding: 24px 18px;
+    }
+}
+
+
+/* Highlighted Logout Button */
+
+.account-logout-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 18px;
+    padding: 13px 16px;
+
+    background: #fff0f0;
+    color: #d64545;
+
+    border: 1px solid #ffd1d1;
+    border-radius: 10px;
+
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+.account-logout-btn:hover {
+    background: #d64545;
+    color: #ffffff;
+    border-color: #d64545;
+    box-shadow: 0 5px 14px rgba(214, 69, 69, 0.18);
+}

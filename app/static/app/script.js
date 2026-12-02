@@ -287,3 +287,39 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
+
+/* ===== SHOW / HIDE ACCOUNT PASSWORDS ===== */
+
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".password-toggle").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const inputId = button.dataset.target;
+            const passwordInput = document.getElementById(inputId);
+
+            if (!passwordInput) return;
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                button.textContent = "Hide";
+            } else {
+                passwordInput.type = "password";
+                button.textContent = "Show";
+            }
+        });
+    });
+
+    // Logout confirmation
+    const logoutButton = document.querySelector(".account-logout-btn");
+
+    if (logoutButton) {
+        logoutButton.addEventListener("click", function (event) {
+            const confirmed = window.confirm(
+                "Are you sure you want to log out?"
+            );
+
+            if (!confirmed) {
+                event.preventDefault();
+            }
+        });
+    }
+});
